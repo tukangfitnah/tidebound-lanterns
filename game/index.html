@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound Lanterns — a roguelike deckbuilder</title>
+<meta name="description" content="Climb the drowned clocktower with a deck of lantern-light. A complete roguelike deckbuilder that plays offline in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <!-- layered procedural backdrop: sky gradient, moon, tower silhouette, water -->
+  <div id="backdrop" aria-hidden="true">
+    <div class="moon"></div>
+    <svg class="tower" viewBox="0 0 400 720" preserveAspectRatio="xMidYMax meet">
+      <path d="M168 720 L178 300 L196 210 L204 210 L222 300 L232 720 Z" fill="#0b1626"/>
+      <path d="M150 300 L200 190 L250 300 Z" fill="#0e1d33"/>
+      <rect x="188" y="120" width="24" height="80" rx="6" fill="#0e1d33"/>
+      <circle cx="200" cy="255" r="34" fill="#13263f"/>
+      <circle cx="200" cy="255" r="27" fill="none" stroke="#ffd98a" stroke-width="3" opacity=".75"/>
+      <path d="M200 255 L200 235 M200 255 L214 262" stroke="#ffd98a" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#ffcf87">
+        <rect x="193" y="350" width="14" height="20" rx="6" opacity=".9"/>
+        <rect x="193" y="420" width="14" height="20" rx="6" opacity=".55"/>
+        <rect x="193" y="490" width="14" height="20" rx="6" opacity=".8"/>
+        <rect x="193" y="560" width="14" height="20" rx="6" opacity=".4"/>
+        <rect x="193" y="630" width="14" height="20" rx="6" opacity=".7"/>
+      </g>
+    </svg>
+    <div class="water"></div>
+    <div class="mist m1"></div><div class="mist m2"></div>
+  </div>
+  <canvas id="fx" width="1280" height="720" aria-hidden="true"></canvas>
+
+  <header id="hud" hidden>
+    <div class="hud-left">
+      <span class="logo">🏮 Tidebound Lanterns</span>
+      <span class="pill hp-pill" title="Health">❤️ <b id="hud-hp">80/80</b>
+        <span class="hpbar"><span id="hud-hpfill"></span></span></span>
+      <span class="pill" title="Gold — spend it in shops">🪙 <b id="hud-gold">99</b></span>
+      <span class="pill" title="Room progress — reach the top and face the Hollow Keeper">🗼 Rooms <b id="hud-room">0/9</b></span>
+      <span class="pill" title="Score">⭐ <b id="hud-score">0</b></span>
+    </div>
+    <div class="hud-right">
+      <span id="hud-charms" title="Charms"></span>
+      <button class="hud-btn" id="btn-deck" title="View your deck (D)">🂠 Deck <b id="hud-deck">10</b></button>
+      <button class="hud-btn" id="btn-map" title="View the tower map (M)">🗺️ Map</button>
+      <button class="hud-btn" id="btn-sound" title="Toggle sound">🔊</button>
+      <button class="hud-btn" id="btn-help" title="How to play (H)">?</button>
+    </div>
+  </header>
+
+  <main id="screen"></main>
+  <div id="overlay" hidden></div>
+  <div id="floaters" aria-hidden="true"></div>
+  <div id="toast" hidden></div>
+</div>
+<script src="src/data.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
